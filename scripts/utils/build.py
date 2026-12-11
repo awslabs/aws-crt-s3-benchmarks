@@ -293,9 +293,6 @@ def _build_java(work_dir: Path, branch: Optional[str]) -> list[str]:
                          '--also-make',
                          # use locally installed version of aws-crt-java
                          '-Dawscrt.version=1.0.0-SNAPSHOT',
-                         # Maven 3.10 fails on the SDK's duplicate dependency entries, so turn off the stricter check.
-                         # https://maven.apache.org/docs/3.10.0/release-notes.html#stricter-pom-validation
-                         '-Dmaven.resolver.validation=off',
                          ])
 
     # Build runner

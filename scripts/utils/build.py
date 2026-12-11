@@ -287,7 +287,8 @@ def _build_java(work_dir: Path, branch: Optional[str]) -> list[str]:
                    main_branch='master',
                    preferred_branch=branch)
     os.chdir(str(sdk_src))
-    _run_mvn_with_retry(['mvn', 'clean', 'install',
+    # Use the SDK's own Maven wrapper, since newer Maven fails on its duplicate dependency entries.
+    _run_mvn_with_retry(['./mvnw', 'clean', 'install',
                          '--projects', ':s3-transfer-manager,:s3,:bom-internal,:bom',
                          '--activate-profiles', 'quick',
                          '--also-make',
